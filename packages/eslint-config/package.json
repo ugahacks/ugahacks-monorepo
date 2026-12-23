@@ -1,0 +1,24 @@
+{
+  "name": "@ugahacks/eslint-config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./index.js",
+  "scripts": {
+    "lint": "eslint --config index.js index.js --max-warnings=0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.0",
+    "typescript-eslint": "^8.50.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@ugahacks/typescript-config": "workspace:*",
+    "eslint": "^10.0.0",
+    "typescript": "^5.9.3"
+  }
+}

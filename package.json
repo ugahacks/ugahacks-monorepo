@@ -1,4 +1,26 @@
 {
   "name": "ugahacks-monorepo",
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "eslint scripts eslint.config.mjs --max-warnings=0 && turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "node --test scripts/workspace.test.mjs && turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@ugahacks/eslint-config": "workspace:*",
+    "@ugahacks/typescript-config": "workspace:*",
+    "eslint": "^10.0.0",
+    "prettier": "^3.7.4",
+    "turbo": "^2.7.0",
+    "typescript": "^5.9.3"
+  }
 }

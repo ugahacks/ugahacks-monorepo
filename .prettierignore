@@ -1,0 +1,8 @@
+.vscode
+pnpm-lock.yaml
+**/.next
+**/.turbo
+**/dist
+**/out
+**/coverage
+**/node_modules

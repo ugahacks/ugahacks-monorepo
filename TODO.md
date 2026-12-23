@@ -4,13 +4,13 @@ Reviewed local `master` snapshots of `ugahacks` (508e66a4), `ugahacks-backend` (
 
 **Sequence** — Start staging and CI before moving MyByte. Preserve its Next.js Pages Router and Firebase accounts. Investigate Functions immediately. Move websites independently once the workspace builds. Release EL separately from MyByte parity.
 
-| Engineer | Primary work | Parallel work |
-|---|---|---|
-| A | Workspace, CI, environments | Deployment rehearsals |
-| B | MyByte, Firebase identity | Student UI |
-| C | Functions inventory, permissions | EL services and scanner bridge |
-| D | SQL Connect, rules for credit | Historical imports and reconciliation |
-| E | Website inventory and migration | Partner and reviewer UI once contracts stabilize |
+| Engineer | Primary work                     | Parallel work                                    |
+| -------- | -------------------------------- | ------------------------------------------------ |
+| A        | Workspace, CI, environments      | Deployment rehearsals                            |
+| B        | MyByte, Firebase identity        | Student UI                                       |
+| C        | Functions inventory, permissions | EL services and scanner bridge                   |
+| D        | SQL Connect, rules for credit    | Historical imports and reconciliation            |
+| E        | Website inventory and migration  | Partner and reviewer UI once contracts stabilize |
 
 ## 1. Resolve blockers and establish baselines · All
 
@@ -26,12 +26,14 @@ Reviewed local `master` snapshots of `ugahacks` (508e66a4), `ugahacks-backend` (
 
 ## 2. Establish the workspace and staging · A with B and E
 
-- [ ] Create private `apps/*`, `packages/*` and `services/*` workspaces. Reserve distinct names for the two `ugahacks-org` packages.
-- [ ] Trial Yarn 4.18.0 with `node-modules` against MyByte and UH12. Resolve root Yarn 4.3 PnP, backend 4.12, standalone Yarn 1 and UH12 `catalog:` differences.
+- [x] Create private `apps/*`, `packages/*` and `services/*` workspaces. Reserve distinct names for the two `ugahacks-org` packages.
+- [x] Pin pnpm with Corepack and configure Turbo, shared TypeScript presets, ESLint, Prettier and workspace tests.
+- [ ] Verify MyByte and UH12 under pnpm. Resolve root Yarn 4.3 PnP, backend 4.12, standalone Yarn 1 and UH12 `catalog:` differences.
 - [ ] Move UH12 catalog entries into root configuration. Include currently excluded `web/ugahacks-12` and `web/cadathon-26` only after isolated build checks.
 - [ ] Select supported Node versions per build group. Test legacy Next 11/React 17 separately from Next 16/React 18–19. Keep framework versions app-local.
-- [ ] Establish one immutable lockfile for migrated workspaces. Retire duplicate npm locks, nested Yarn pins and PnP artifacts after parity.
-- [ ] Share strict TypeScript defaults, formatting and lint commands. Keep Next-specific overrides, ESLint 8/9 configs and Tailwind 3/4 styles scoped.
+- [x] Establish a shared pnpm lockfile and frozen installs in `.github/workflows/ci.yml`.
+- [ ] Retire duplicate npm locks, nested Yarn pins and PnP artifacts after parity.
+- [ ] Apply the shared tooling to migrated apps. Keep Next-specific overrides, ESLint 8/9 configs and Tailwind 3/4 styles scoped.
 - [ ] Reconcile Husky hooks, root `CODEOWNERS` and `scripts/*.sh` path assumptions. Document Windows-compatible workspace commands.
 - [ ] Create isolated staging and production Firebase/GCP targets. Inventory providers, authorized domains, service accounts, mail sinks and public build variables per target.
 - [ ] Scope GitHub OIDC trust to the new repository and environment. Configure required production reviewers and separate deploy identities.
